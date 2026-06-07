@@ -1,0 +1,11 @@
+# Dependencies
+node_modules/
+
+# OS / editor
+.DS_Store
+*.swp
+
+# Local env (none needed for the static site, but never commit secrets)
+.env
+*.env
+!*.env.example

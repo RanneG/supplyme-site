@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUPPLYME — Stop juggling seven jobs in four apps</title>
+  <meta name="description" content="SUPPLYME is your personal business agent. It turns scattered email and messages into separate Telegram desks — so you always know what to work on this week." />
+  <meta property="og:title" content="SUPPLYME — your personal business agent" />
+  <meta property="og:description" content="Scattered email and messages become separate Telegram desks, plus a weekly focus. Know what to work on this week." />
+  <meta property="og:type" content="website" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            base: '#000000',
+            surface: '#0B0B0C',
+            raise: '#141416',
+            fg: '#F5F5F6',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background: #000; }
+    .hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #grain { opacity: 0.035; mix-blend-mode: screen; pointer-events: none; }
+    .vignette { position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,0.06), transparent 55%),
+                  radial-gradient(100% 100% at 50% 100%, rgba(0,0,0,0.85), transparent 60%); }
+    .fade-up { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
+    .fade-up.in { opacity: 1; transform: none; }
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+  </style>
+</head>
+<body class="font-sans bg-base text-fg antialiased selection:bg-white/20">
+
+  <!-- Nav -->
+  <header class="fixed top-0 inset-x-0 z-40 backdrop-blur-md bg-base/60 border-b border-white/5">
+    <nav class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#top" class="font-display text-xl font-extrabold tracking-tight">SUPPLYME</a>
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-white/55">
+        <a href="#how" class="hover:text-white transition-colors">How it works</a>
+        <a href="#get" class="hover:text-white transition-colors">What you get</a>
+        <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
+        <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+      </div>
+      <a href="#waitlist" class="rounded-full bg-white text-black text-sm font-semibold px-5 py-2.5 hover:bg-white/85 transition-colors">Request access</a>
+    </nav>
+  </header>
+
+  <!-- Hero (black/white, flowing folds + subtle grain) -->
+  <section id="top" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <canvas id="flow" class="hero-canvas"></canvas>
+    <canvas id="grain" class="hero-canvas"></canvas>
+    <div class="vignette"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-6 text-center pt-24 pb-20">
+      <p class="inline-block rounded-full border border-white/20 bg-white/5 px-4 py-1.5 text-xs font-semibold tracking-[0.22em] text-white/70 uppercase mb-8 fade-up">Your personal business agent</p>
+      <h1 class="font-display font-black uppercase tracking-tight text-5xl md:text-7xl leading-[0.95] fade-up" style="transition-delay:.05s">
+        Stop juggling seven jobs in four apps.
+      </h1>
+      <p class="mt-7 text-lg md:text-xl text-white/60 max-w-2xl mx-auto leading-relaxed fade-up" style="transition-delay:.12s">
+        SUPPLYME routes your email and messages into separate Telegram desks — one for each part of your business — so you always know what to work on this week.
+      </p>
+      <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center fade-up" style="transition-delay:.18s">
+        <a href="#waitlist" class="rounded-full bg-white text-black font-semibold px-8 py-4 text-base hover:bg-white/85 transition-colors">Request early access</a>
+        <a href="#how" class="rounded-full bg-white/5 border border-white/20 text-white font-semibold px-8 py-4 text-base hover:bg-white/10 transition-colors">See how it works</a>
+      </div>
+      <p class="mt-7 text-sm text-white/35 fade-up" style="transition-delay:.24s">Done-for-you setup · Lives in Telegram you already use · No new dashboard to learn</p>
+    </div>
+
+    <a href="#problem" class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 text-white/35 text-xs tracking-[0.3em] uppercase">Scroll</a>
+  </section>
+
+  <!-- Problem -->
+  <section id="problem" class="bg-surface border-y border-white/5">
+    <div class="max-w-6xl mx-auto px-6 py-24 grid md:grid-cols-2 gap-12 items-center">
+      <div class="fade-up">
+        <h2 class="font-display text-3xl md:text-4xl font-extrabold">The problem isn't effort. It's juggling.</h2>
+        <p class="mt-5 text-white/60 leading-relaxed">
+          When you run everything yourself, every part of the business shouts at once — suppliers, customers, compliance, marketing. It all piles into the same inbox, and deciding <em>what to do first</em> becomes the hardest job of all.
+        </p>
+        <blockquote class="mt-8 border-l-2 border-white/40 pl-5 text-lg italic text-white/85">
+          "There's so much to do at every step. I find it hard to juggle when I should do what."
+          <footer class="mt-2 text-sm not-italic text-white/40">— Founder, craft drinks brand</footer>
+        </blockquote>
+      </div>
+      <div class="bg-raise rounded-2xl border border-white/10 p-8 fade-up" style="transition-delay:.1s">
+        <p class="text-sm font-semibold text-white/70 uppercase tracking-wide mb-4">A typical week, scattered across</p>
+        <ul class="space-y-3 text-white/80">
+          <li class="flex items-center gap-3"><span class="h-1.5 w-1.5 rounded-full bg-white/70"></span> Email threads you keep re-reading</li>
+          <li class="flex items-center gap-3"><span class="h-1.5 w-1.5 rounded-full bg-white/70"></span> WhatsApp messages from suppliers</li>
+          <li class="flex items-center gap-3"><span class="h-1.5 w-1.5 rounded-full bg-white/70"></span> Notes-to-self that go missing</li>
+          <li class="flex items-center gap-3"><span class="h-1.5 w-1.5 rounded-full bg-white/70"></span> A to-do list that never gets shorter</li>
+        </ul>
+        <p class="mt-6 text-sm text-white/50">SUPPLYME turns this into a calm set of desks — and one clear focus.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how" class="max-w-6xl mx-auto px-6 py-28">
+    <div class="text-center max-w-2xl mx-auto fade-up">
+      <h2 class="font-display text-3xl md:text-4xl font-extrabold">How it works</h2>
+      <p class="mt-4 text-white/60">Three steps. No technical setup on your side.</p>
+    </div>
+    <div class="mt-14 grid md:grid-cols-3 gap-6">
+      <div class="bg-surface rounded-2xl border border-white/10 p-8 fade-up">
+        <div class="h-10 w-10 rounded-full bg-white text-black font-bold flex items-center justify-center">1</div>
+        <h3 class="mt-5 font-display text-xl font-bold">Connect your channels</h3>
+        <p class="mt-3 text-white/60 leading-relaxed">We connect your email (and optionally WhatsApp) during a guided setup call. You just use Telegram, which you already have.</p>
+      </div>
+      <div class="bg-surface rounded-2xl border border-white/10 p-8 fade-up" style="transition-delay:.08s">
+        <div class="h-10 w-10 rounded-full bg-white text-black font-bold flex items-center justify-center">2</div>
+        <h3 class="mt-5 font-display text-xl font-bold">It sorts &amp; remembers</h3>
+        <p class="mt-3 text-white/60 leading-relaxed">Every message is read, summarised, and filed to the right desk — with the context kept, so nothing slips through.</p>
+      </div>
+      <div class="bg-surface rounded-2xl border border-white/10 p-8 fade-up" style="transition-delay:.16s">
+        <div class="h-10 w-10 rounded-full bg-white text-black font-bold flex items-center justify-center">3</div>
+        <h3 class="mt-5 font-display text-xl font-bold">Desks + weekly focus</h3>
+        <p class="mt-3 text-white/60 leading-relaxed">Open Telegram, see your desks, and ask "What should I work on this week?" — get one priority and a clear park list.</p>
+      </div>
+    </div>
+
+    <!-- Desk diagram -->
+    <div class="mt-14 bg-raise border border-white/10 rounded-2xl p-8 md:p-10 fade-up">
+      <div class="grid md:grid-cols-[1fr_auto_1fr] gap-6 items-center">
+        <div class="text-center md:text-right">
+          <p class="text-xs uppercase tracking-wide text-white/40">Your inboxes</p>
+          <p class="mt-2 text-white/90">Email · Messages</p>
+        </div>
+        <div class="text-center text-white/70 text-xl font-display font-bold tracking-wide">→ SUPPLYME →</div>
+        <div>
+          <p class="text-xs uppercase tracking-wide text-white/40 text-center md:text-left">Your Telegram desks</p>
+          <div class="mt-3 grid grid-cols-2 gap-2 text-sm">
+            <span class="rounded-lg bg-white/5 border border-white/10 px-3 py-2">Licensing &amp; ops</span>
+            <span class="rounded-lg bg-white/5 border border-white/10 px-3 py-2">Product &amp; packaging</span>
+            <span class="rounded-lg bg-white/5 border border-white/10 px-3 py-2">Trade &amp; venues</span>
+            <span class="rounded-lg bg-white/5 border border-white/10 px-3 py-2">Marketing &amp; social</span>
+            <span class="rounded-lg bg-white text-black px-3 py-2 col-span-2 text-center font-semibold">This week → your focus</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="mt-6 text-center fade-up"><a href="#how" class="text-white font-semibold underline underline-offset-4 decoration-white/30 hover:decoration-white">See how it works →</a></p>
+  </section>
+
+  <!-- What you get -->
+  <section id="get" class="bg-surface border-y border-white/5">
+    <div class="max-w-6xl mx-auto px-6 py-28">
+      <h2 class="font-display text-3xl md:text-4xl font-extrabold text-center fade-up">What you get</h2>
+      <div class="mt-14 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="rounded-2xl border border-white/10 bg-raise p-7 fade-up">
+          <h3 class="font-bold text-lg">5 Telegram desks</h3>
+          <p class="mt-2 text-white/60">One per business area, so messages stop landing in one chaotic inbox.</p>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-raise p-7 fade-up" style="transition-delay:.05s">
+          <h3 class="font-bold text-lg">Weekly focus</h3>
+          <p class="mt-2 text-white/60">One clear priority and an explicit "park these" list, whenever you ask.</p>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-raise p-7 fade-up" style="transition-delay:.1s">
+          <h3 class="font-bold text-lg">Outreach log</h3>
+          <p class="mt-2 text-white/60">Every customer and venue contact and its outcome, kept permanently.</p>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-raise p-7 fade-up">
+          <h3 class="font-bold text-lg">Draft replies</h3>
+          <p class="mt-2 text-white/60">On-brand first drafts you can send as-is or tweak in seconds.</p>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-raise p-7 fade-up" style="transition-delay:.05s">
+          <h3 class="font-bold text-lg">Setup, done for you</h3>
+          <p class="mt-2 text-white/60">A guided call gets you live — no technical work on your side.</p>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-raise p-7 fade-up" style="transition-delay:.1s">
+          <h3 class="font-bold text-lg">Ongoing support</h3>
+          <p class="mt-2 text-white/60">We stay close and tune your desks to how you actually work.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proof -->
+  <section class="max-w-6xl mx-auto px-6 py-28">
+    <div class="relative bg-raise border border-white/10 rounded-2xl p-10 md:p-16 text-center overflow-hidden fade-up">
+      <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(60% 80% at 50% 0%, rgba(255,255,255,0.08), transparent 60%);"></div>
+      <p class="relative text-sm font-semibold text-white/60 uppercase tracking-[0.22em]">Customer #1 · paid pilot</p>
+      <blockquote class="relative mt-6 font-display text-2xl md:text-3xl font-semibold leading-snug max-w-3xl mx-auto">
+        "It's actually tailored to my business. With ChatGPT I have to feed it a lot of information — this is so much more tailored."
+      </blockquote>
+      <p class="relative mt-6 text-white/50">— Awisha, founder of Koshi Chhyang · <span class="italic">"Koshi Chhyang runs on SUPPLYME."</span></p>
+    </div>
+  </section>
+
+  <!-- Who it's for -->
+  <section class="bg-surface border-y border-white/5">
+    <div class="max-w-6xl mx-auto px-6 py-28 grid md:grid-cols-2 gap-12">
+      <div class="fade-up">
+        <h2 class="font-display text-3xl md:text-4xl font-extrabold">Who it's for</h2>
+        <p class="mt-5 text-white/60 leading-relaxed">SUPPLYME is built for solo and tiny-team founders wearing every hat at once — especially in food, drink, hospitality, and creative businesses.</p>
+      </div>
+      <ul class="space-y-4 fade-up" style="transition-delay:.08s">
+        <li class="flex gap-3"><span class="text-white font-bold">✓</span> You run parallel workstreams and struggle to prioritise</li>
+        <li class="flex gap-3"><span class="text-white font-bold">✓</span> Your business lives in your phone — email and messaging</li>
+        <li class="flex gap-3"><span class="text-white font-bold">✓</span> You want calm and focus, not another framework to manage</li>
+        <li class="flex gap-3"><span class="text-white font-bold">✓</span> You'd rather be set up than figure out software</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="max-w-6xl mx-auto px-6 py-28">
+    <div class="text-center max-w-2xl mx-auto fade-up">
+      <h2 class="font-display text-3xl md:text-4xl font-extrabold">Simple, done-for-you pricing</h2>
+      <p class="mt-4 text-white/60">We set everything up and support you. No self-serve, no fiddly onboarding.</p>
+    </div>
+    <div class="mt-12 max-w-md mx-auto bg-raise border border-white/10 rounded-2xl p-10 text-center fade-up">
+      <p class="text-sm uppercase tracking-[0.22em] text-white/40">Membership</p>
+      <p class="mt-4 font-display text-5xl font-black">£50<span class="text-lg font-medium text-white/50"> / month</span></p>
+      <ul class="mt-8 space-y-3 text-left text-white/85 text-sm">
+        <li class="flex gap-3"><span class="text-white">✓</span> Guided setup call &amp; full configuration</li>
+        <li class="flex gap-3"><span class="text-white">✓</span> Your isolated instance (own bot, group &amp; sheet)</li>
+        <li class="flex gap-3"><span class="text-white">✓</span> Weekly focus, desks, outreach log, draft replies</li>
+        <li class="flex gap-3"><span class="text-white">✓</span> Ongoing support as you grow</li>
+      </ul>
+      <a href="#waitlist" class="mt-8 inline-block rounded-full bg-white text-black font-semibold px-8 py-4 hover:bg-white/85 transition-colors">Request access</a>
+    </div>
+  </section>
+
+  <!-- Get started / request access (inverted white block) -->
+  <section id="waitlist" class="bg-fg text-black border-y border-white/10">
+    <div class="max-w-2xl mx-auto px-6 py-24 text-center">
+      <h2 class="font-display text-3xl md:text-4xl font-extrabold">Request early access</h2>
+      <p class="mt-4 text-black/70">Tell us a little about you and when you're free for a quick chat. We'll be in touch to set you up — no spam.</p>
+      <form action="https://formspree.io/f/xeeegyek" method="POST" class="mt-8 grid gap-3 text-left">
+        <input type="hidden" name="_subject" value="New SUPPLYME access request" />
+        <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <div class="grid sm:grid-cols-2 gap-3">
+          <input type="text" name="name" required placeholder="Your name" class="rounded-xl px-5 py-4 bg-white border border-black/15 text-black placeholder-black/40 focus:outline-none focus:ring-2 focus:ring-black" />
+          <input type="email" name="email" required placeholder="you@yourbrand.com" class="rounded-xl px-5 py-4 bg-white border border-black/15 text-black placeholder-black/40 focus:outline-none focus:ring-2 focus:ring-black" />
+        </div>
+        <input type="text" name="business" placeholder="Your business (optional)" class="rounded-xl px-5 py-4 bg-white border border-black/15 text-black placeholder-black/40 focus:outline-none focus:ring-2 focus:ring-black" />
+        <textarea name="availability" rows="3" placeholder="Your availability — best days/times for a 20-min chat" class="rounded-xl px-5 py-4 bg-white border border-black/15 text-black placeholder-black/40 focus:outline-none focus:ring-2 focus:ring-black"></textarea>
+        <button type="submit" class="mt-1 justify-self-center rounded-full bg-black text-white font-semibold px-10 py-4 hover:bg-black/80 transition-colors">Request access</button>
+      </form>
+      <p class="mt-4 text-xs text-black/55">By submitting you agree to our <a href="privacy.html" class="underline">privacy notice</a>.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="max-w-3xl mx-auto px-6 py-28">
+    <h2 class="font-display text-3xl md:text-4xl font-extrabold text-center fade-up">Questions, answered</h2>
+    <div class="mt-12 divide-y divide-white/10 fade-up">
+      <details class="group py-5" open>
+        <summary class="flex justify-between items-center cursor-pointer font-semibold text-lg">Is this just ChatGPT?<span class="text-white/60 group-open:rotate-45 transition-transform text-2xl leading-none">+</span></summary>
+        <p class="mt-3 text-white/60 leading-relaxed">No. SUPPLYME is set up <em>for you</em> — it connects to your inbox, sorts messages into desks, remembers context across weeks, and helps you decide what to focus on. The value is the setup and the routing, not a blank chat box.</p>
+      </details>
+      <details class="group py-5">
+        <summary class="flex justify-between items-center cursor-pointer font-semibold text-lg">Do I need Telegram?<span class="text-white/60 group-open:rotate-45 transition-transform text-2xl leading-none">+</span></summary>
+        <p class="mt-3 text-white/60 leading-relaxed">Yes — it's a free, secure app for phone and desktop, and it's where your desks and weekly focus live. We'll help you install it if needed. Most people prefer it to yet another dashboard.</p>
+      </details>
+      <details class="group py-5">
+        <summary class="flex justify-between items-center cursor-pointer font-semibold text-lg">What data do you access?<span class="text-white/60 group-open:rotate-45 transition-transform text-2xl leading-none">+</span></summary>
+        <p class="mt-3 text-white/60 leading-relaxed">Only what you connect: your email (to summarise and route), optionally messaging, and a Google Sheet you own. You stay in control of your accounts. See our <a href="privacy.html" class="text-white underline">privacy page</a>.</p>
+      </details>
+      <details class="group py-5">
+        <summary class="flex justify-between items-center cursor-pointer font-semibold text-lg">Does this replace my accountant or lawyer?<span class="text-white/60 group-open:rotate-45 transition-transform text-2xl leading-none">+</span></summary>
+        <p class="mt-3 text-white/60 leading-relaxed">No. SUPPLYME organises your work and drafts replies — it doesn't give legal, tax, or compliance advice, or make those decisions. Keep your professional advisers.</p>
+      </details>
+      <details class="group py-5">
+        <summary class="flex justify-between items-center cursor-pointer font-semibold text-lg">How long is setup?<span class="text-white/60 group-open:rotate-45 transition-transform text-2xl leading-none">+</span></summary>
+        <p class="mt-3 text-white/60 leading-relaxed">A single guided call, usually 60–90 minutes. By the end your desks are live, your inbox is connected, and you've seen it work with your real messages.</p>
+      </details>
+    </div>
+    <p class="mt-10 text-center fade-up text-white/60">Still have a question? <a href="mailto:rannegerodias@outlook.com" class="text-white font-semibold underline underline-offset-4 decoration-white/30 hover:decoration-white">Email us →</a></p>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-surface border-t border-white/10 text-white/70">
+    <div class="max-w-6xl mx-auto px-6 py-14 grid md:grid-cols-3 gap-8">
+      <div>
+        <p class="font-display text-xl font-extrabold text-white">SUPPLYME</p>
+        <p class="mt-3 text-sm text-white/50 max-w-xs">Your personal business agent — scattered messages become calm Telegram desks and a weekly focus.</p>
+      </div>
+      <div class="text-sm">
+        <p class="font-semibold text-white mb-3">Product</p>
+        <ul class="space-y-2">
+          <li><a href="#how" class="hover:text-white">How it works</a></li>
+          <li><a href="#pricing" class="hover:text-white">Pricing</a></li>
+          <li><a href="#faq" class="hover:text-white">FAQ</a></li>
+          <li><a href="privacy.html" class="hover:text-white">Privacy</a></li>
+        </ul>
+      </div>
+      <div class="text-sm">
+        <p class="font-semibold text-white mb-3">Get started</p>
+        <ul class="space-y-2">
+          <li><a href="#waitlist" class="hover:text-white">Request access</a></li>
+          <li><a href="#how" class="hover:text-white">How it works</a></li>
+          <li><a href="mailto:rannegerodias@outlook.com" class="hover:text-white">rannegerodias@outlook.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/5">
+      <div class="max-w-6xl mx-auto px-6 py-6 text-xs text-white/40 flex flex-col sm:flex-row justify-between gap-2">
+        <p>&copy; <span id="year"></span> SUPPLYME. All rights reserved.</p>
+        <p>Made in the UK · British English throughout</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* ---------- Reveal on scroll ---------- */
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-up').forEach((el) => io.observe(el));
+
+    /* ---------- Flowing light folds (black/white, smooth, no audio) ---------- */
+    (function () {
+      const canvas = document.getElementById('flow');
+      const ctx = canvas.getContext('2d');
+      let w, h, dpr;
+
+      // Soft white folds drifting slowly — calm, cinematic flow.
+      const layers = [
+        { y: 0.42, amp: 70,  freq: 1.1, speed: 0.06, phase: 0.0, alpha: 0.10 },
+        { y: 0.52, amp: 110, freq: 0.8, speed: 0.045, phase: 1.7, alpha: 0.08 },
+        { y: 0.62, amp: 90,  freq: 1.4, speed: 0.075, phase: 3.1, alpha: 0.06 },
+        { y: 0.72, amp: 130, freq: 0.6, speed: 0.05, phase: 4.6, alpha: 0.05 },
+      ];
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = canvas.clientWidth; h = canvas.clientHeight;
+        canvas.width = w * dpr; canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      let t = 0;
+      function draw() {
+        t += 0.01;
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = '#000';
+        ctx.fillRect(0, 0, w, h);
+
+        // gentle bright bloom near top centre that breathes
+        const bloom = ctx.createRadialGradient(w / 2, h * 0.18, 0, w / 2, h * 0.18, h * (0.7 + Math.sin(t * 0.4) * 0.05));
+        bloom.addColorStop(0, 'rgba(255,255,255,0.10)');
+        bloom.addColorStop(0.4, 'rgba(255,255,255,0.03)');
+        bloom.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = bloom;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.globalCompositeOperation = 'screen';
+        layers.forEach((L) => {
+          const yBase = h * L.y;
+          ctx.beginPath();
+          ctx.moveTo(0, h);
+          for (let x = 0; x <= w; x += 12) {
+            const k = x / w;
+            const y = yBase
+              + Math.sin(k * Math.PI * 2 * L.freq + t * L.speed * 6 + L.phase) * L.amp
+              + Math.sin(k * Math.PI * 2 * (L.freq * 0.5) - t * L.speed * 4) * (L.amp * 0.4);
+            ctx.lineTo(x, y);
+          }
+          ctx.lineTo(w, h);
+          ctx.closePath();
+          const grad = ctx.createLinearGradient(0, yBase - L.amp, 0, h);
+          grad.addColorStop(0, `rgba(255,255,255,${L.alpha})`);
+          grad.addColorStop(0.5, `rgba(255,255,255,${L.alpha * 0.35})`);
+          grad.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = grad;
+          ctx.fill();
+        });
+        ctx.globalCompositeOperation = 'source-over';
+
+        raf = requestAnimationFrame(draw);
+      }
+      let raf = requestAnimationFrame(draw);
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) cancelAnimationFrame(raf);
+        else raf = requestAnimationFrame(draw);
+      });
+    })();
+
+    /* ---------- Very subtle film grain ---------- */
+    (function () {
+      const canvas = document.getElementById('grain');
+      const ctx = canvas.getContext('2d');
+      const SIZE = 220;
+      canvas.width = SIZE; canvas.height = SIZE;
+      let frame = 0;
+      function render() {
+        frame++;
+        if (frame % 3 === 0) {
+          const img = ctx.createImageData(SIZE, SIZE);
+          const d = img.data;
+          for (let i = 0; i < d.length; i += 4) {
+            const v = (Math.random() * 255) | 0;
+            d[i] = d[i + 1] = d[i + 2] = v;
+            d[i + 3] = 255;
+          }
+          ctx.putImageData(img, 0, 0);
+        }
+        requestAnimationFrame(render);
+      }
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>

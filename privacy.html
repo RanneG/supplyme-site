@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUPPLYME — Privacy</title>
+  <meta name="description" content="What SUPPLYME accesses and how your data is handled, in plain English." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = { theme: { extend: {
+      fontFamily: { sans: ['Inter','system-ui','sans-serif'], display: ['Inter','system-ui','sans-serif'] },
+      colors: { base: '#000000', surface: '#0B0B0C', raise: '#141416', fg: '#F5F5F6' },
+    } } };
+  </script>
+  <style> html { scroll-behavior: smooth; } body { background:#000; } </style>
+</head>
+<body class="font-sans bg-base text-fg antialiased selection:bg-white/20">
+
+  <header class="border-b border-white/10">
+    <nav class="max-w-3xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="font-display text-xl font-extrabold tracking-tight">SUPPLYME</a>
+      <a href="index.html" class="text-sm text-white/60 hover:text-white transition-colors">← Back to home</a>
+    </nav>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-6 py-16">
+    <h1 class="font-display text-4xl md:text-5xl font-black tracking-tight">Privacy</h1>
+    <p class="mt-4 text-white/50 text-sm italic">Last updated: 7 June 2026. This page explains, in plain English, what SUPPLYME accesses and how your data is handled. It is not legal advice.</p>
+
+    <div class="mt-10 space-y-10 text-white/75 leading-relaxed">
+      <section>
+        <h2 class="font-display text-2xl font-bold text-white">Who we are</h2>
+        <p class="mt-3">SUPPLYME is operated by <span class="text-white">[LEGAL_ENTITY_TBD]</span>. For privacy questions or requests, email us at <a href="mailto:rannegerodias@outlook.com" class="text-white underline underline-offset-4">rannegerodias@outlook.com</a>.</p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-2xl font-bold text-white">Our principles</h2>
+        <ul class="mt-3 space-y-2 list-disc list-inside marker:text-white/40">
+          <li><span class="text-white font-medium">You own your data.</span> We process it to run your service, nothing more.</li>
+          <li><span class="text-white font-medium">One isolated instance per customer.</span> Your data is never shared with, or mixed into, another customer's instance.</li>
+          <li><span class="text-white font-medium">Least access.</span> We only connect the channels you ask us to.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="font-display text-2xl font-bold text-white">What we access</h2>
+        <p class="mt-3">Only what you explicitly connect during setup:</p>
+        <div class="mt-4 overflow-hidden rounded-xl border border-white/10">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-white/5 text-white/80">
+              <tr><th class="px-4 py-3 font-semibold">Source</th><th class="px-4 py-3 font-semibold">Why</th><th class="px-4 py-3 font-semibold">Access</th></tr>
+            </thead>
+            <tbody class="divide-y divide-white/10">
+              <tr><td class="px-4 py-3 text-white">Email (e.g. Gmail)</td><td class="px-4 py-3">Read and summarise incoming messages; route them to a desk; draft replies</td><td class="px-4 py-3">Read; send only when you ask</td></tr>
+              <tr><td class="px-4 py-3 text-white">Messaging (e.g. WhatsApp) <span class="text-white/40">(optional)</span></td><td class="px-4 py-3">Same as above for messages</td><td class="px-4 py-3">As granted by you</td></tr>
+              <tr><td class="px-4 py-3 text-white">Your Google Sheet</td><td class="px-4 py-3">Workstream status, weekly focus, and outreach log you own</td><td class="px-4 py-3">Read/write to that sheet</td></tr>
+              <tr><td class="px-4 py-3 text-white">Telegram</td><td class="px-4 py-3">Deliver your desks, summaries, and weekly focus</td><td class="px-4 py-3">Your private group/bot only</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-4">We do <span class="text-white font-medium">not</span> sell your data or use it to advertise to you.</p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-2xl font-bold text-white">Where your data runs</h2>
+        <ul class="mt-3 space-y-2 list-disc list-inside marker:text-white/40">
+          <li>Your instance runs on a dedicated machine or server we operate for you.</li>
+          <li>To generate summaries and drafts, message content may be sent to third-party <span class="text-white">AI model providers</span> (our subprocessors) solely to produce your output.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="font-display text-2xl font-bold text-white">Subprocessors</h2>
+        <p class="mt-3">We use a small number of providers to deliver the service, which may include:</p>
+        <ul class="mt-3 space-y-2 list-disc list-inside marker:text-white/40">
+          <li><span class="text-white">AI/LLM provider(s)</span> — to summarise messages and draft replies</li>
+          <li><span class="text-white">Messaging platform</span> — Telegram, to deliver your desks</li>
+          <li><span class="text-white">Google</span> — for the ground-truth sheet you own</li>
+        </ul>
+        <p class="mt-3">A current list is available on request at <a href="mailto:rannegerodias@outlook.com" class="text-white underline underline-offset-4">rannegerodias@outlook.com</a>.</p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-2xl font-bold text-white">Retention</h2>
+        <ul class="mt-3 space-y-2 list-disc list-inside marker:text-white/40">
+          <li>Operational data (e.g. summaries, your sheet, memory used for focus) is kept while your service is active.</li>
+          <li>On account closure, we delete your instance data within <span class="text-white">30 days</span> of your request, except where we must retain limited records by law.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="font-display text-2xl font-bold text-white">Your rights (UK GDPR)</h2>
+        <p class="mt-3">You may request to access, correct, export, or delete your personal data, and to restrict or object to certain processing. Email <a href="mailto:rannegerodias@outlook.com" class="text-white underline underline-offset-4">rannegerodias@outlook.com</a> and we will respond within the timeframes required by law.</p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-2xl font-bold text-white">Deletion requests</h2>
+        <p class="mt-3">Email <a href="mailto:rannegerodias@outlook.com" class="text-white underline underline-offset-4">rannegerodias@outlook.com</a> with the subject "Delete my data". We will disconnect your channels, stop your instance, and delete your instance data as above.</p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-2xl font-bold text-white">Security</h2>
+        <ul class="mt-3 space-y-2 list-disc list-inside marker:text-white/40">
+          <li>Per-customer isolation (separate bot, group, and sheet).</li>
+          <li>Secrets (tokens, keys) are stored outside source control and not shared between customers.</li>
+          <li>Access to your accounts is limited to delivering your service.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="font-display text-2xl font-bold text-white">Changes</h2>
+        <p class="mt-3">We may update this page; material changes will be communicated to active customers. Questions: <a href="mailto:rannegerodias@outlook.com" class="text-white underline underline-offset-4">rannegerodias@outlook.com</a>.</p>
+      </section>
+    </div>
+
+    <p class="mt-14"><a href="index.html" class="text-white font-semibold underline underline-offset-4 decoration-white/30 hover:decoration-white">← Back to home</a></p>
+  </main>
+
+  <footer class="border-t border-white/10 mt-10">
+    <div class="max-w-3xl mx-auto px-6 py-6 text-xs text-white/40 flex flex-col sm:flex-row justify-between gap-2">
+      <p>&copy; <span id="year"></span> SUPPLYME. All rights reserved.</p>
+      <p>Made in the UK · British English throughout</p>
+    </div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
